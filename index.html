@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Luxury Perfume</title>
+
+<style>
+body {
+    font-family: Arial;
+    direction: rtl;
+    margin: 0;
+    background: linear-gradient(to right, #f8f8f8, #eee);
+}
+
+header {
+    background: #111;
+    color: gold;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #222;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.container {
+    padding: 20px;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.product {
+    background: white;
+    margin: 15px;
+    padding: 15px;
+    width: 230px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 10px #ccc;
+}
+
+.product img {
+    width: 150px;
+    height: 150px;
+}
+
+button {
+    background: gold;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.cart {
+    background: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.login {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🩰  Royal Aroma perfumes 🩰</h1>
+</header>
+
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#products">المنتجات</a>
+</nav>
+
+<div class="container">
+
+<div class="login">
+<h3>تسجيل الدخول</h3>
+<input type="text" placeholder="اسم المستخدم"><br><br>
+<input type="password" placeholder="كلمة المرور"><br><br>
+<button onclick="alert('تم تسجيل الدخول')">دخول</button>
+</div>
+
+<input type="text" id="search" placeholder="ابحث..." onkeyup="searchProduct()">
+
+<section id="products" class="products">
+
+<div class="product">
+<img src="images/perfume1.jpg">
+<h3>عطر YSL </h3>
+<p>120 ريال</p>
+<p>⭐⭐⭐⭐</p>
+<button onclick="addToCart('عطر Ysl')">أضف</button>
+</div>
+
+<div class="product">
+<img src="images/perfume2.jpg">
+<h3>عطر miss Dior</h3>
+<p>200 ريال</p>
+<p>⭐⭐⭐⭐⭐</p>
+<button onclick="addToCart('عطر Miss Dior')">أضف</button>
+</div>
+
+<div class="product">
+<img src="images/perfume3.jpg">
+<h3>عطر VALENTINO </h3>
+<p>150 ريال</p>
+<p>⭐⭐⭐</p>
+<button onclick="addToCart('عطر VALENTINO')">أضف</button>
+</div>
+
+<div class="product">
+<img src="images/perfume4.jpg">
+<h3>عطر VALENTINO 2</h3>
+<p>250 ريال</p>
+<p>⭐⭐⭐⭐⭐</p>
+<button onclick="addToCart('عطر VALENTINO 2')">أضف</button>
+</div>
+
+</section>
+
+<div class="cart">
+<h2>🛒 السلة</h2>
+<ul id="cart"></ul>
+<button onclick="buy()">شراء الآن</button>
+</div>
+
+</div>
+
+<footer>
+‎© 2026 جميع الحقوق محفوظة
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(item) {
+    cart.push(item);
+    showCart();
+}
+
+function showCart() {
+    let list = document.getElementById("cart");
+    list.innerHTML = "";
+    cart.forEach(i => {
+        let li = document.createElement("li");
+        li.textContent = i;
+        list.appendChild(li);
+    });
+}
+
+function buy() {
+    alert("تمت عملية الشراء بنجاح 🎉");
+    cart = [];
+    showCart();
+}
+
+function searchProduct() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let products = document.getElementsByClassName("product");
+
+    for (let i = 0; i < products.length; i++) {
+        let text = products[i].innerText.toLowerCase();
+        products[i].style.display = text.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>
